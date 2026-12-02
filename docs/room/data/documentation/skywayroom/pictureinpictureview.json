@@ -179,7 +179,7 @@
         {
           "inlineContent": [
             {
-              "text": "Version: 4.2.0",
+              "text": "Version: 4.3.0",
               "type": "text"
             }
           ],
@@ -230,6 +230,49 @@
       "title": "PictureInPictureView",
       "type": "topic",
       "url": "/documentation/skywayroom/pictureinpictureview"
+    },
+    "doc://com.ntt.skyway.room/documentation/SkyWayRoom/PictureInPictureView/isMirrored": {
+      "abstract": [
+        {
+          "text": "映像を左右反転して描画するかどうか",
+          "type": "text"
+        }
+      ],
+      "fragments": [
+        {
+          "kind": "keyword",
+          "text": "var"
+        },
+        {
+          "kind": "text",
+          "text": " "
+        },
+        {
+          "kind": "identifier",
+          "text": "isMirrored"
+        },
+        {
+          "kind": "text",
+          "text": ": "
+        },
+        {
+          "kind": "typeIdentifier",
+          "preciseIdentifier": "s:Sb",
+          "text": "Bool"
+        }
+      ],
+      "identifier": "doc://com.ntt.skyway.room/documentation/SkyWayRoom/PictureInPictureView/isMirrored",
+      "kind": "symbol",
+      "navigatorTitle": [
+        {
+          "kind": "identifier",
+          "text": "mirrored"
+        }
+      ],
+      "role": "symbol",
+      "title": "isMirrored",
+      "type": "topic",
+      "url": "/documentation/skywayroom/pictureinpictureview/ismirrored"
     },
     "doc://com.ntt.skyway.room/documentation/SkyWayRoom/PictureInPictureView/videoSize": {
       "abstract": [
@@ -449,6 +492,7 @@
       "anchor": "Instance-Properties",
       "generated": true,
       "identifiers": [
+        "doc://com.ntt.skyway.room/documentation/SkyWayRoom/PictureInPictureView/isMirrored",
         "doc://com.ntt.skyway.room/documentation/SkyWayRoom/PictureInPictureView/videoSize"
       ],
       "title": "Instance Properties"
@@ -510,6 +554,7 @@
               "anchor": "Instance-Properties",
               "generated": true,
               "identifiers": [
+                "doc://com.ntt.skyway.room/documentation/SkyWayRoom/PictureInPictureView/isMirrored",
                 "doc://com.ntt.skyway.room/documentation/SkyWayRoom/PictureInPictureView/videoSize"
               ],
               "title": "Instance Properties"
@@ -599,6 +644,21 @@
             {
               "kind": "identifier",
               "text": "SKWPictureInPictureView"
+            }
+          ]
+        },
+        {
+          "op": "replace",
+          "path": "/references/doc:~1~1com.ntt.skyway.room~1documentation~1SkyWayRoom~1PictureInPictureView~1isMirrored/title",
+          "value": "mirrored"
+        },
+        {
+          "op": "replace",
+          "path": "/references/doc:~1~1com.ntt.skyway.room~1documentation~1SkyWayRoom~1PictureInPictureView~1isMirrored/fragments",
+          "value": [
+            {
+              "kind": "identifier",
+              "text": "mirrored"
             }
           ]
         },

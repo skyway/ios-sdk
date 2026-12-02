@@ -1,7 +1,7 @@
 {
   "abstract": [
     {
-      "text": "リモートの映像をPicture in Pictureで表示するためのController",
+      "text": "映像をPicture in Pictureで表示するためのController",
       "type": "text"
     }
   ],
@@ -130,15 +130,7 @@
               "type": "codeVoice"
             },
             {
-              "text": ")と表示する",
-              "type": "text"
-            },
-            {
-              "code": "RemoteVideoStream",
-              "type": "codeVoice"
-            },
-            {
-              "text": "を指定してください。",
+              "text": ")と表示するStreamを指定してください。",
               "type": "text"
             }
           ],
@@ -146,9 +138,16 @@
         },
         {
           "code": [
-            "remoteVideoStream.attach(videoView)  // 画面上の表示",
-            "let pip = PictureInPictureController(sourceView: videoView, stream: remoteVideoStream)",
-            "pip.canStartPictureInPictureAutomaticallyFromInline = true"
+            "// LocalVideoStreamを表示する場合",
+            "localVideoStream.attach(localVideoView)  // 画面上の表示",
+            "let localPip = PictureInPictureController(sourceView: localVideoView, stream: localVideoStream)",
+            "",
+            "// RemoteVideoStreamを表示する場合",
+            "remoteVideoStream.attach(remoteVideoView)  // 画面上の表示",
+            "let remotePip = PictureInPictureController(sourceView: remoteVideoView, stream: remoteVideoStream)",
+            "",
+            "// バックグラウンド遷移時に自動で開始する場合",
+            "remotePip.canStartPictureInPictureAutomaticallyFromInline = true"
           ],
           "syntax": "swift",
           "type": "codeListing"
@@ -165,6 +164,15 @@
             },
             {
               "text": "Picture in Pictureを表示していない間は、ウィンドウ向けの描画処理は行われません。",
+              "type": "text"
+            }
+          ],
+          "type": "paragraph"
+        },
+        {
+          "inlineContent": [
+            {
+              "text": "生成とプロパティの変更はメインスレッドで行ってください。",
               "type": "text"
             }
           ],
@@ -220,6 +228,72 @@
           "type": "paragraph"
         },
         {
+          "inlineContent": [
+            {
+              "text": "映像のサイズが分かる(最初のフレームが届く)前に開始すると、届くまでウィンドウは既定のサイズで表示されます。",
+              "type": "text"
+            },
+            {
+              "text": " ",
+              "type": "text"
+            },
+            {
+              "code": "LocalVideoStream",
+              "type": "codeVoice"
+            },
+            {
+              "text": "の場合は、映像ソースのキャプチャを開始し、映像が流れ始めてから開始してください。",
+              "type": "text"
+            }
+          ],
+          "type": "paragraph"
+        },
+        {
+          "inlineContent": [
+            {
+              "text": "Picture in Pictureのウィンドウは同時に1つしか表示できません。",
+              "type": "text"
+            },
+            {
+              "text": " ",
+              "type": "text"
+            },
+            {
+              "text": "複数の",
+              "type": "text"
+            },
+            {
+              "code": "PictureInPictureController",
+              "type": "codeVoice"
+            },
+            {
+              "text": "を生成している場合、表示中のものとは別のControllerで",
+              "type": "text"
+            },
+            {
+              "text": " ",
+              "type": "text"
+            },
+            {
+              "code": "canStartPictureInPictureAutomaticallyFromInline",
+              "type": "codeVoice"
+            },
+            {
+              "text": "を有効にしていると、バックグラウンド遷移時にそちらが開始され、",
+              "type": "text"
+            },
+            {
+              "text": " ",
+              "type": "text"
+            },
+            {
+              "text": "表示中のPicture in Pictureは終了します。",
+              "type": "text"
+            }
+          ],
+          "type": "paragraph"
+        },
+        {
           "content": [
             {
               "inlineContent": [
@@ -253,7 +327,7 @@
                   "type": "codeVoice"
                 },
                 {
-                  "text": "のカメラ映像を送信し続けるには、",
+                  "text": "のカメラ映像を使い続けるには、",
                   "type": "text"
                 },
                 {
@@ -301,7 +375,47 @@
                   "type": "text"
                 },
                 {
-                  "text": "有効にしない場合、Picture in Pictureの表示中はカメラが中断され、相手側で映像が止まります。",
+                  "text": "ただし、マルチタスク中のカメラ利用はiOS 18以降のSDKでビルドしたアプリがiOS 18以降で動作する場合などに",
+                  "type": "text"
+                },
+                {
+                  "text": " ",
+                  "type": "text"
+                },
+                {
+                  "text": "限られます(",
+                  "type": "text"
+                },
+                {
+                  "code": "AVCaptureSession.isMultitaskingCameraAccessSupported",
+                  "type": "codeVoice"
+                },
+                {
+                  "text": "を参照)。",
+                  "type": "text"
+                },
+                {
+                  "text": " ",
+                  "type": "text"
+                },
+                {
+                  "text": "有効にならない場合、Picture in Pictureの表示中はカメラが中断され、相手側で映像が止まります。",
+                  "type": "text"
+                },
+                {
+                  "text": " ",
+                  "type": "text"
+                },
+                {
+                  "text": "カメラ映像の",
+                  "type": "text"
+                },
+                {
+                  "code": "LocalVideoStream",
+                  "type": "codeVoice"
+                },
+                {
+                  "text": "を表示している場合は、ウィンドウの映像も止まります。",
                   "type": "text"
                 }
               ],
@@ -322,7 +436,7 @@
         {
           "inlineContent": [
             {
-              "text": "Version: 4.2.0",
+              "text": "Version: 4.3.0",
               "type": "text"
             }
           ],
@@ -343,7 +457,7 @@
     "doc://com.ntt.skyway.room/documentation/SkyWayRoom/PictureInPictureController": {
       "abstract": [
         {
-          "text": "リモートの映像をPicture in Pictureで表示するためのController",
+          "text": "映像をPicture in Pictureで表示するためのController",
           "type": "text"
         }
       ],
@@ -493,10 +607,14 @@
       "type": "topic",
       "url": "/documentation/skywayroom/pictureinpicturecontroller/delegate"
     },
-    "doc://com.ntt.skyway.room/documentation/SkyWayRoom/PictureInPictureController/init(sourceView:stream:)": {
+    "doc://com.ntt.skyway.room/documentation/SkyWayRoom/PictureInPictureController/init(sourceView:stream:)-6rssb": {
       "abstract": [
         {
-          "text": "PictureInPictureControllerを生成します。",
+          "code": "RemoteVideoStream",
+          "type": "codeVoice"
+        },
+        {
+          "text": "の映像を表示するPictureInPictureControllerを生成します。",
           "type": "text"
         }
       ],
@@ -544,12 +662,111 @@
           "text": ")"
         }
       ],
-      "identifier": "doc://com.ntt.skyway.room/documentation/SkyWayRoom/PictureInPictureController/init(sourceView:stream:)",
+      "identifier": "doc://com.ntt.skyway.room/documentation/SkyWayRoom/PictureInPictureController/init(sourceView:stream:)-6rssb",
       "kind": "symbol",
       "role": "symbol",
       "title": "init(sourceView:stream:)",
       "type": "topic",
-      "url": "/documentation/skywayroom/pictureinpicturecontroller/init(sourceview:stream:)"
+      "url": "/documentation/skywayroom/pictureinpicturecontroller/init(sourceview:stream:)-6rssb"
+    },
+    "doc://com.ntt.skyway.room/documentation/SkyWayRoom/PictureInPictureController/init(sourceView:stream:)-8xu5s": {
+      "abstract": [
+        {
+          "code": "LocalVideoStream",
+          "type": "codeVoice"
+        },
+        {
+          "text": "の映像を表示するPictureInPictureControllerを生成します。",
+          "type": "text"
+        }
+      ],
+      "fragments": [
+        {
+          "kind": "identifier",
+          "text": "init"
+        },
+        {
+          "kind": "text",
+          "text": "("
+        },
+        {
+          "kind": "externalParam",
+          "text": "sourceView"
+        },
+        {
+          "kind": "text",
+          "text": ": "
+        },
+        {
+          "kind": "typeIdentifier",
+          "preciseIdentifier": "c:objc(cs)UIView",
+          "text": "UIView"
+        },
+        {
+          "kind": "text",
+          "text": ", "
+        },
+        {
+          "kind": "externalParam",
+          "text": "stream"
+        },
+        {
+          "kind": "text",
+          "text": ": "
+        },
+        {
+          "kind": "typeIdentifier",
+          "preciseIdentifier": "c:objc(cs)SKWLocalVideoStream",
+          "text": "LocalVideoStream"
+        },
+        {
+          "kind": "text",
+          "text": ")"
+        }
+      ],
+      "identifier": "doc://com.ntt.skyway.room/documentation/SkyWayRoom/PictureInPictureController/init(sourceView:stream:)-8xu5s",
+      "kind": "symbol",
+      "role": "symbol",
+      "title": "init(sourceView:stream:)",
+      "type": "topic",
+      "url": "/documentation/skywayroom/pictureinpicturecontroller/init(sourceview:stream:)-8xu5s"
+    },
+    "doc://com.ntt.skyway.room/documentation/SkyWayRoom/PictureInPictureController/isMirrored": {
+      "abstract": [
+        {
+          "text": "Picture in Pictureのウィンドウの映像を左右反転して表示するかどうか",
+          "type": "text"
+        }
+      ],
+      "fragments": [
+        {
+          "kind": "keyword",
+          "text": "var"
+        },
+        {
+          "kind": "text",
+          "text": " "
+        },
+        {
+          "kind": "identifier",
+          "text": "isMirrored"
+        },
+        {
+          "kind": "text",
+          "text": ": "
+        },
+        {
+          "kind": "typeIdentifier",
+          "preciseIdentifier": "s:Sb",
+          "text": "Bool"
+        }
+      ],
+      "identifier": "doc://com.ntt.skyway.room/documentation/SkyWayRoom/PictureInPictureController/isMirrored",
+      "kind": "symbol",
+      "role": "symbol",
+      "title": "isMirrored",
+      "type": "topic",
+      "url": "/documentation/skywayroom/pictureinpicturecontroller/ismirrored"
     },
     "doc://com.ntt.skyway.room/documentation/SkyWayRoom/PictureInPictureController/isPictureInPictureActive": {
       "abstract": [
@@ -746,7 +963,8 @@
       "anchor": "Initializers",
       "generated": true,
       "identifiers": [
-        "doc://com.ntt.skyway.room/documentation/SkyWayRoom/PictureInPictureController/init(sourceView:stream:)"
+        "doc://com.ntt.skyway.room/documentation/SkyWayRoom/PictureInPictureController/init(sourceView:stream:)-6rssb",
+        "doc://com.ntt.skyway.room/documentation/SkyWayRoom/PictureInPictureController/init(sourceView:stream:)-8xu5s"
       ],
       "title": "Initializers"
     },
@@ -757,6 +975,7 @@
         "doc://com.ntt.skyway.room/documentation/SkyWayRoom/PictureInPictureController/avPictureInPictureController",
         "doc://com.ntt.skyway.room/documentation/SkyWayRoom/PictureInPictureController/canStartPictureInPictureAutomaticallyFromInline",
         "doc://com.ntt.skyway.room/documentation/SkyWayRoom/PictureInPictureController/delegate",
+        "doc://com.ntt.skyway.room/documentation/SkyWayRoom/PictureInPictureController/isMirrored",
         "doc://com.ntt.skyway.room/documentation/SkyWayRoom/PictureInPictureController/isPictureInPictureActive",
         "doc://com.ntt.skyway.room/documentation/SkyWayRoom/PictureInPictureController/isPictureInPicturePossible"
       ],

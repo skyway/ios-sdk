@@ -1121,13 +1121,23 @@
                 "type": "groupMarker"
               },
               {
-                "path": "/documentation/skywayroom/localvideostream/attach(_:)",
+                "path": "/documentation/skywayroom/localvideostream/attach(_:)-4si6w",
                 "title": "- attachView:",
                 "type": "method"
               },
               {
-                "path": "/documentation/skywayroom/localvideostream/detach(_:)",
+                "path": "/documentation/skywayroom/localvideostream/attach(_:)-7iew6",
+                "title": "- attachPictureInPictureView:",
+                "type": "method"
+              },
+              {
+                "path": "/documentation/skywayroom/localvideostream/detach(_:)-29gx2",
                 "title": "- detachView:",
+                "type": "method"
+              },
+              {
+                "path": "/documentation/skywayroom/localvideostream/detach(_:)-2j1u3",
+                "title": "- detachPictureInPictureView:",
                 "type": "method"
               }
             ],
@@ -1401,6 +1411,11 @@
               {
                 "title": "Instance Properties",
                 "type": "groupMarker"
+              },
+              {
+                "path": "/documentation/skywayroom/pictureinpictureview/ismirrored",
+                "title": "mirrored",
+                "type": "property"
               },
               {
                 "path": "/documentation/skywayroom/pictureinpictureview/videosize",
@@ -5378,13 +5393,23 @@
                 "type": "groupMarker"
               },
               {
-                "path": "/documentation/skywayroom/localvideostream/attach(_:)",
+                "path": "/documentation/skywayroom/localvideostream/attach(_:)-4si6w",
                 "title": "func attach(VideoView)",
                 "type": "method"
               },
               {
-                "path": "/documentation/skywayroom/localvideostream/detach(_:)",
+                "path": "/documentation/skywayroom/localvideostream/attach(_:)-7iew6",
+                "title": "func attach(PictureInPictureView)",
+                "type": "method"
+              },
+              {
+                "path": "/documentation/skywayroom/localvideostream/detach(_:)-29gx2",
                 "title": "func detach(VideoView)",
+                "type": "method"
+              },
+              {
+                "path": "/documentation/skywayroom/localvideostream/detach(_:)-2j1u3",
+                "title": "func detach(PictureInPictureView)",
                 "type": "method"
               }
             ],
@@ -5644,8 +5669,13 @@
                 "type": "groupMarker"
               },
               {
-                "path": "/documentation/skywayroom/pictureinpicturecontroller/init(sourceview:stream:)",
+                "path": "/documentation/skywayroom/pictureinpicturecontroller/init(sourceview:stream:)-6rssb",
                 "title": "init(sourceView: UIView, stream: RemoteVideoStream)",
+                "type": "init"
+              },
+              {
+                "path": "/documentation/skywayroom/pictureinpicturecontroller/init(sourceview:stream:)-8xu5s",
+                "title": "init(sourceView: UIView, stream: LocalVideoStream)",
                 "type": "init"
               },
               {
@@ -5665,6 +5695,11 @@
               {
                 "path": "/documentation/skywayroom/pictureinpicturecontroller/delegate",
                 "title": "var delegate: AVPictureInPictureControllerDelegate?",
+                "type": "property"
+              },
+              {
+                "path": "/documentation/skywayroom/pictureinpicturecontroller/ismirrored",
+                "title": "var isMirrored: Bool",
                 "type": "property"
               },
               {
@@ -5710,6 +5745,11 @@
               {
                 "title": "Instance Properties",
                 "type": "groupMarker"
+              },
+              {
+                "path": "/documentation/skywayroom/pictureinpictureview/ismirrored",
+                "title": "var isMirrored: Bool",
+                "type": "property"
               },
               {
                 "path": "/documentation/skywayroom/pictureinpictureview/videosize",

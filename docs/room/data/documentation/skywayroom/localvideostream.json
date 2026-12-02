@@ -124,7 +124,7 @@
         {
           "inlineContent": [
             {
-              "text": "Version: 4.2.0",
+              "text": "Version: 4.3.0",
               "type": "text"
             }
           ],
@@ -210,7 +210,7 @@
       "type": "topic",
       "url": "/documentation/skywayroom/localvideostream"
     },
-    "doc://com.ntt.skyway.room/documentation/SkyWayRoom/LocalVideoStream/attach(_:)": {
+    "doc://com.ntt.skyway.room/documentation/SkyWayRoom/LocalVideoStream/attach(_:)-4si6w": {
       "abstract": [
         {
           "text": "VideoStreamの映像をViewに描画します。",
@@ -244,7 +244,7 @@
           "text": ")"
         }
       ],
-      "identifier": "doc://com.ntt.skyway.room/documentation/SkyWayRoom/LocalVideoStream/attach(_:)",
+      "identifier": "doc://com.ntt.skyway.room/documentation/SkyWayRoom/LocalVideoStream/attach(_:)-4si6w",
       "kind": "symbol",
       "navigatorTitle": [
         {
@@ -259,9 +259,60 @@
       "role": "symbol",
       "title": "attach(_:)",
       "type": "topic",
-      "url": "/documentation/skywayroom/localvideostream/attach(_:)"
+      "url": "/documentation/skywayroom/localvideostream/attach(_:)-4si6w"
     },
-    "doc://com.ntt.skyway.room/documentation/SkyWayRoom/LocalVideoStream/detach(_:)": {
+    "doc://com.ntt.skyway.room/documentation/SkyWayRoom/LocalVideoStream/attach(_:)-7iew6": {
+      "abstract": [
+        {
+          "text": "VideoStreamの映像をPictureInPictureViewに描画します。",
+          "type": "text"
+        }
+      ],
+      "fragments": [
+        {
+          "kind": "keyword",
+          "text": "func"
+        },
+        {
+          "kind": "text",
+          "text": " "
+        },
+        {
+          "kind": "identifier",
+          "text": "attach"
+        },
+        {
+          "kind": "text",
+          "text": "("
+        },
+        {
+          "kind": "typeIdentifier",
+          "preciseIdentifier": "c:objc(cs)SKWPictureInPictureView",
+          "text": "PictureInPictureView"
+        },
+        {
+          "kind": "text",
+          "text": ")"
+        }
+      ],
+      "identifier": "doc://com.ntt.skyway.room/documentation/SkyWayRoom/LocalVideoStream/attach(_:)-7iew6",
+      "kind": "symbol",
+      "navigatorTitle": [
+        {
+          "kind": "text",
+          "text": "- "
+        },
+        {
+          "kind": "identifier",
+          "text": "attachPictureInPictureView:"
+        }
+      ],
+      "role": "symbol",
+      "title": "attach(_:)",
+      "type": "topic",
+      "url": "/documentation/skywayroom/localvideostream/attach(_:)-7iew6"
+    },
+    "doc://com.ntt.skyway.room/documentation/SkyWayRoom/LocalVideoStream/detach(_:)-29gx2": {
       "abstract": [
         {
           "text": "Viewへの描画を中止します。",
@@ -295,7 +346,7 @@
           "text": ")"
         }
       ],
-      "identifier": "doc://com.ntt.skyway.room/documentation/SkyWayRoom/LocalVideoStream/detach(_:)",
+      "identifier": "doc://com.ntt.skyway.room/documentation/SkyWayRoom/LocalVideoStream/detach(_:)-29gx2",
       "kind": "symbol",
       "navigatorTitle": [
         {
@@ -310,7 +361,58 @@
       "role": "symbol",
       "title": "detach(_:)",
       "type": "topic",
-      "url": "/documentation/skywayroom/localvideostream/detach(_:)"
+      "url": "/documentation/skywayroom/localvideostream/detach(_:)-29gx2"
+    },
+    "doc://com.ntt.skyway.room/documentation/SkyWayRoom/LocalVideoStream/detach(_:)-2j1u3": {
+      "abstract": [
+        {
+          "text": "PictureInPictureViewへの描画を中止します。",
+          "type": "text"
+        }
+      ],
+      "fragments": [
+        {
+          "kind": "keyword",
+          "text": "func"
+        },
+        {
+          "kind": "text",
+          "text": " "
+        },
+        {
+          "kind": "identifier",
+          "text": "detach"
+        },
+        {
+          "kind": "text",
+          "text": "("
+        },
+        {
+          "kind": "typeIdentifier",
+          "preciseIdentifier": "c:objc(cs)SKWPictureInPictureView",
+          "text": "PictureInPictureView"
+        },
+        {
+          "kind": "text",
+          "text": ")"
+        }
+      ],
+      "identifier": "doc://com.ntt.skyway.room/documentation/SkyWayRoom/LocalVideoStream/detach(_:)-2j1u3",
+      "kind": "symbol",
+      "navigatorTitle": [
+        {
+          "kind": "text",
+          "text": "- "
+        },
+        {
+          "kind": "identifier",
+          "text": "detachPictureInPictureView:"
+        }
+      ],
+      "role": "symbol",
+      "title": "detach(_:)",
+      "type": "topic",
+      "url": "/documentation/skywayroom/localvideostream/detach(_:)-2j1u3"
     },
     "doc://com.ntt.skyway.room/documentation/SkyWayRoom/LocalVideoStream/source": {
       "abstract": [
@@ -453,8 +555,10 @@
       "anchor": "Instance-Methods",
       "generated": true,
       "identifiers": [
-        "doc://com.ntt.skyway.room/documentation/SkyWayRoom/LocalVideoStream/attach(_:)",
-        "doc://com.ntt.skyway.room/documentation/SkyWayRoom/LocalVideoStream/detach(_:)"
+        "doc://com.ntt.skyway.room/documentation/SkyWayRoom/LocalVideoStream/attach(_:)-4si6w",
+        "doc://com.ntt.skyway.room/documentation/SkyWayRoom/LocalVideoStream/attach(_:)-7iew6",
+        "doc://com.ntt.skyway.room/documentation/SkyWayRoom/LocalVideoStream/detach(_:)-29gx2",
+        "doc://com.ntt.skyway.room/documentation/SkyWayRoom/LocalVideoStream/detach(_:)-2j1u3"
       ],
       "title": "Instance Methods"
     }
@@ -523,8 +627,10 @@
               "anchor": "Instance-Methods",
               "generated": true,
               "identifiers": [
-                "doc://com.ntt.skyway.room/documentation/SkyWayRoom/LocalVideoStream/attach(_:)",
-                "doc://com.ntt.skyway.room/documentation/SkyWayRoom/LocalVideoStream/detach(_:)"
+                "doc://com.ntt.skyway.room/documentation/SkyWayRoom/LocalVideoStream/attach(_:)-4si6w",
+                "doc://com.ntt.skyway.room/documentation/SkyWayRoom/LocalVideoStream/attach(_:)-7iew6",
+                "doc://com.ntt.skyway.room/documentation/SkyWayRoom/LocalVideoStream/detach(_:)-29gx2",
+                "doc://com.ntt.skyway.room/documentation/SkyWayRoom/LocalVideoStream/detach(_:)-2j1u3"
               ],
               "title": "Instance Methods"
             }
@@ -652,12 +758,12 @@
         },
         {
           "op": "replace",
-          "path": "/references/doc:~1~1com.ntt.skyway.room~1documentation~1SkyWayRoom~1LocalVideoStream~1attach(_:)/title",
+          "path": "/references/doc:~1~1com.ntt.skyway.room~1documentation~1SkyWayRoom~1LocalVideoStream~1attach(_:)-4si6w/title",
           "value": "attachView:"
         },
         {
           "op": "replace",
-          "path": "/references/doc:~1~1com.ntt.skyway.room~1documentation~1SkyWayRoom~1LocalVideoStream~1attach(_:)/fragments",
+          "path": "/references/doc:~1~1com.ntt.skyway.room~1documentation~1SkyWayRoom~1LocalVideoStream~1attach(_:)-4si6w/fragments",
           "value": [
             {
               "kind": "text",
@@ -671,12 +777,31 @@
         },
         {
           "op": "replace",
-          "path": "/references/doc:~1~1com.ntt.skyway.room~1documentation~1SkyWayRoom~1LocalVideoStream~1detach(_:)/title",
+          "path": "/references/doc:~1~1com.ntt.skyway.room~1documentation~1SkyWayRoom~1LocalVideoStream~1attach(_:)-7iew6/title",
+          "value": "attachPictureInPictureView:"
+        },
+        {
+          "op": "replace",
+          "path": "/references/doc:~1~1com.ntt.skyway.room~1documentation~1SkyWayRoom~1LocalVideoStream~1attach(_:)-7iew6/fragments",
+          "value": [
+            {
+              "kind": "text",
+              "text": "- "
+            },
+            {
+              "kind": "identifier",
+              "text": "attachPictureInPictureView:"
+            }
+          ]
+        },
+        {
+          "op": "replace",
+          "path": "/references/doc:~1~1com.ntt.skyway.room~1documentation~1SkyWayRoom~1LocalVideoStream~1detach(_:)-29gx2/title",
           "value": "detachView:"
         },
         {
           "op": "replace",
-          "path": "/references/doc:~1~1com.ntt.skyway.room~1documentation~1SkyWayRoom~1LocalVideoStream~1detach(_:)/fragments",
+          "path": "/references/doc:~1~1com.ntt.skyway.room~1documentation~1SkyWayRoom~1LocalVideoStream~1detach(_:)-29gx2/fragments",
           "value": [
             {
               "kind": "text",
@@ -685,6 +810,25 @@
             {
               "kind": "identifier",
               "text": "detachView:"
+            }
+          ]
+        },
+        {
+          "op": "replace",
+          "path": "/references/doc:~1~1com.ntt.skyway.room~1documentation~1SkyWayRoom~1LocalVideoStream~1detach(_:)-2j1u3/title",
+          "value": "detachPictureInPictureView:"
+        },
+        {
+          "op": "replace",
+          "path": "/references/doc:~1~1com.ntt.skyway.room~1documentation~1SkyWayRoom~1LocalVideoStream~1detach(_:)-2j1u3/fragments",
+          "value": [
+            {
+              "kind": "text",
+              "text": "- "
+            },
+            {
+              "kind": "identifier",
+              "text": "detachPictureInPictureView:"
             }
           ]
         },
