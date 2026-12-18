@@ -65,8 +65,6 @@ struct ContentView: View {
                         .padding()
                 } header: {
                     Text("Publishing your video")
-                }.onTapGesture {
-                    skyway.toggleVideoEncoding()
                 }
                 Section {
                     TextField("", text: $messageToSend)

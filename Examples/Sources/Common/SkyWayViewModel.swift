@@ -19,8 +19,6 @@ class SkyWayViewModel: NSObject, ObservableObject, RoomDelegate, RemoteDataStrea
     @Published var localSubscriptions: [RoomSubscription] = []
     @Published var receivedMessage: String = ""
 
-    lazy var currentEncoding: String = highEncodeId
-
     var isJoined: Bool {
         return localMember != nil
     }
@@ -137,23 +135,6 @@ class SkyWayViewModel: NSObject, ObservableObject, RoomDelegate, RemoteDataStrea
             return
         }
         sub.changePreferredEncoding(encodingId: encodingId)
-    }
-
-    func toggleVideoEncoding() {
-        guard let videoPub = localMember?.publications.first(where: { $0.contentType == .video })
-        else {
-            return
-        }
-        let newEncoding: Encoding = .init()
-        if currentEncoding == highEncodeId {
-            newEncoding.scaleResolutionDownBy = 8.0
-            currentEncoding = lowEncodeId
-        } else {
-            newEncoding.scaleResolutionDownBy = 1.0
-            currentEncoding = highEncodeId
-        }
-        videoPub.update([newEncoding])
-        print("[App] Encodings updated")
     }
 
     // MARK: - RoomDelegate
