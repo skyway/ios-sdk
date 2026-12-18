@@ -55,16 +55,16 @@ targets:
         group: Sources
         path: Sources/AutoSubscribingRoom
 
-  DefaultRoom:
+  PubSubExample:
     templates:
       - ExampleApp
     sources:
       - name: Common
         group: Sources
         path: Sources/Common
-      - name: DefaultRoom
+      - name: PubSubExample
         group: Sources
-        path: Sources/DefaultRoom
+        path: Sources/PubSubExample
 
   VideoProcessorExample:
     templates:

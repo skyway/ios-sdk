@@ -3,7 +3,7 @@
 以下のサンプルアプリを公開しています。
 
 - Room ライブラリを使った Web 会議のサンプル（AutoSubscribingRoom）
-- Room ライブラリの DefaultRoom を使った映像・音声の PubSub（DefaultRoom）
+- Room ライブラリを使った映像・音声の PubSub（PubSubExample）
 - Room ライブラリの VideoProcessor を使った背景ぼかし・バーチャル背景の配信（VideoProcessorExample）
 
 それぞれプロジェクトの targets で管理しています。

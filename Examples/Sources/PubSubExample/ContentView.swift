@@ -1,6 +1,6 @@
 //
 //  ContentView.swift
-//  DefaultRoom
+//  PubSubExample
 //
 //  Copyright © 2025 NTT DOCOMO BUSINESS, Inc. All rights reserved.
 //
@@ -105,7 +105,7 @@ struct ContentView: View {
                     Text("Subscribing video")
                 }
             }
-            .navigationTitle("SkyWay Example: Default Room")
+            .navigationTitle("SkyWay Example: PubSub")
             .navigationBarTitleDisplayMode(.inline)
         }.onAppear {
             Task {

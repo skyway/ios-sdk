@@ -1,6 +1,6 @@
 //
-//  DefaultRoomApp.swift
-//  DefaultRoom
+//  PubSubExampleApp.swift
+//  PubSubExample
 //
 //  Copyright © 2025 NTT DOCOMO BUSINESS, Inc. All rights reserved.
 //
@@ -8,7 +8,7 @@
 import SwiftUI
 
 @main
-struct DefaultRoomApp: App {
+struct PubSubExampleApp: App {
     @State var isSimulator: Bool = false
     var body: some Scene {
         WindowGroup {
