@@ -67,8 +67,13 @@ struct ContentView: View {
                                     return
                                 }
                                 joinButtonTitle = "Leave"
-                                try await skyway.publishStreams(
-                                    type: isP2P ? .P2P : .SFU, includeDataStream: false)
+                                do {
+                                    try await skyway.publishStreams(
+                                        type: isP2P ? .P2P : .SFU, includeDataStream: false)
+                                } catch {
+                                    print("[App] Failed to publish streams: \(error)")
+                                    return
+                                }
                                 for pub in skyway.remotePublications {
                                     guard let _ = try? await skyway.subscribe(publication: pub)
                                     else {

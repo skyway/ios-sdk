@@ -140,7 +140,9 @@ class SkyWayViewModel: NSObject, ObservableObject, RoomDelegate, RemoteDataStrea
             print("[App] Subscription is missing")
             return
         }
-        sub.changePreferredEncoding(encodingId: encodingId)
+        if !sub.changePreferredEncoding(encodingId: encodingId) {
+            print("[App] Failed to change preferred encoding")
+        }
     }
 
     // MARK: - RoomDelegate

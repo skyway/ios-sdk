@@ -50,7 +50,11 @@ struct ContentView: View {
                                 }
 
                                 joinButtonTitle = "Leave"
-                                try await skyway.publishStreams()
+                                do {
+                                    try await skyway.publishStreams()
+                                } catch {
+                                    print("[App] Failed to publish streams: \(error)")
+                                }
                             }
                         }
                     }
