@@ -5,6 +5,7 @@
 - Room ライブラリを使った Web 会議のサンプル（SimpleConference）
 - Room ライブラリを使った映像・音声・データの PubSub（PubSubExample）
 - Room ライブラリの VideoProcessor を使った背景ぼかし・バーチャル背景の配信（VideoProcessorExample）
+- Room ライブラリの PictureInPictureController を使った Picture in Picture での映像表示（PictureInPictureExample）
 
 それぞれプロジェクトの targets で管理しています。
 
