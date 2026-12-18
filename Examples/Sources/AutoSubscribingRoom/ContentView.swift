@@ -15,27 +15,27 @@ struct ContentView: View {
     @State var alertMessage: String = ""
     @State var roomNameText: String = ""
     @State var joinButtonTitle: String = "Join"
-    @State var isP2PRoom: Bool = true
+    @State var isP2P: Bool = true
     var body: some View {
         NavigationView {
             List {
                 Section {
                     HStack {
-                        Image(systemName: isP2PRoom ? "checkmark.circle.fill" : "circle")
-                            .foregroundColor(isP2PRoom ? .green : .gray)
-                        Text("P2PRoom")
+                        Image(systemName: isP2P ? "checkmark.circle.fill" : "circle")
+                            .foregroundColor(isP2P ? .green : .gray)
+                        Text("P2P")
                     }.onTapGesture {
-                        if !isP2PRoom && !skyway.isJoined {
-                            isP2PRoom = !isP2PRoom
+                        if !isP2P && !skyway.isJoined {
+                            isP2P = !isP2P
                         }
                     }
                     HStack {
-                        Image(systemName: !isP2PRoom ? "checkmark.circle.fill" : "circle")
-                            .foregroundColor(!isP2PRoom ? .green : .gray)
-                        Text("SFURoom")
+                        Image(systemName: !isP2P ? "checkmark.circle.fill" : "circle")
+                            .foregroundColor(!isP2P ? .green : .gray)
+                        Text("SFU")
                     }.onTapGesture {
-                        if isP2PRoom && !skyway.isJoined{
-                            isP2PRoom = !isP2PRoom
+                        if isP2P && !skyway.isJoined{
+                            isP2P = !isP2P
                         }
                     }
                 }
@@ -62,11 +62,11 @@ struct ContentView: View {
                             }
                             Task {
                                 joinButtonTitle = "Joining..."
-                                guard let _ = try? await skyway.joinRoom(roomName: roomNameText, roomType: isP2PRoom ? .P2P : .SFU) else {
+                                guard let _ = try? await skyway.joinRoom(roomName: roomNameText) else {
                                     return
                                 }
                                 joinButtonTitle = "Leave"
-                                try await skyway.publishStreams(includeDataStream: false)
+                                try await skyway.publishStreams(type: isP2P ? .P2P : .SFU, includeDataStream: false)
                                 for pub in skyway.remotePublications {
                                     guard let _ = try? await skyway.subscribe(publication: pub) else {
                                         return
@@ -93,7 +93,8 @@ struct ContentView: View {
                                 .aspectRatio(4 / 3, contentMode: .fit)
                                 .background(Color.black)
                                 .padding()
-                            if !isP2PRoom {
+                            // SFUでPublishされた映像は、受信するエンコード設定を切り替えられます
+                            if sub.publication?.type == .SFU {
                                 Button {
                                     skyway.changePreferredEncoding(subscriptionId: sub.id, encodingId: skyway.highEncodeId)
                                 } label: {

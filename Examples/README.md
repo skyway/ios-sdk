@@ -2,8 +2,6 @@
 
 以下のサンプルアプリを公開しています。
 
-- Room ライブラリの P2PRoom を使った映像・音声・データの PubSub（P2PRoom）
-- Room ライブラリの SFURoom を使った映像・音声の PubSub（SFURoom）
 - Room ライブラリを使った Web 会議のサンプル（AutoSubscribingRoom）
 - Room ライブラリの DefaultRoom を使った映像・音声の PubSub（DefaultRoom）
 - Room ライブラリの VideoProcessor を使った背景ぼかし・バーチャル背景の配信（VideoProcessorExample）

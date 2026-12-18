@@ -15,7 +15,7 @@ settings:
 packages:
   SkyWayRoom:
     url: https://github.com/skyway/ios-sdk
-    from: "3.6.0"
+    from: "4.3.0"
 
 targetTemplates:
   ExampleApp:
@@ -44,28 +44,6 @@ targetTemplates:
         DEVELOPMENT_ASSET_PATHS: '"Sources/${target_name}/Preview Content"'
 
 targets:
-  P2PRoom:
-    templates:
-      - ExampleApp
-    sources:
-      - name: Common
-        group: Sources
-        path: Sources/Common
-      - name: P2PRoom
-        group: Sources
-        path: Sources/P2PRoom
-
-  SFURoom:
-    templates:
-      - ExampleApp
-    sources:
-      - name: Common
-        group: Sources
-        path: Sources/Common
-      - name: SFURoom
-        group: Sources
-        path: Sources/SFURoom
-
   AutoSubscribingRoom:
     templates:
       - ExampleApp

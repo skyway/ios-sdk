@@ -43,7 +43,7 @@ struct ContentView: View {
                             }
                             Task {
                                 joinButtonTitle = "Joining..."
-                                if let _memberId = try? await skyway.joinRoom(roomName: roomNameText, roomType: .default) {
+                                if let _memberId = try? await skyway.joinRoom(roomName: roomNameText) {
                                     memberId = _memberId
                                 }
                                 
@@ -64,7 +64,7 @@ struct ContentView: View {
                 } header: {
                     Text("Publishing your video")
                 }.onTapGesture {
-                    skyway.toggleVideoEncoding(roomType: .default)
+                    skyway.toggleVideoEncoding()
                 }
                 Section {
                     TextField("", text: $messageToSend)
