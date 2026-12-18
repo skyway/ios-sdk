@@ -50,7 +50,7 @@ struct ContentView: View {
                                 }
 
                                 joinButtonTitle = "Leave"
-                                try await skyway.publishStreams(includeDataStream: false)
+                                try await skyway.publishStreams()
                             }
                         }
                     }

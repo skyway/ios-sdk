@@ -126,7 +126,13 @@ class SkyWayViewModel: NSObject, ObservableObject, RoomDelegate, RemoteDataStrea
         guard let dataStream = dataStream else {
             return
         }
-        dataStream.write(message)
+        Task {
+            do {
+                try await dataStream.write(message)
+            } catch {
+                print("[App] Failed to send message: \(error)")
+            }
+        }
     }
 
     func changePreferredEncoding(subscriptionId: String, encodingId: String) {
