@@ -29,9 +29,11 @@ class SkyWayViewModel: NSObject, ObservableObject, RoomDelegate, RemoteDataStrea
         let opt: ContextOptions = .init()
         opt.logLevel = .trace
         try await Context.setupForDev(withAppId: appId, secretKey: secretKey, options: opt)
-        let backCamera = CameraVideoSource.supportedCameras().first(where: { $0.position == .back })
-        if let backCamera = backCamera {
-            try await CameraVideoSource.shared().startCapturing(with: backCamera, options: nil)
+        let frontCamera = CameraVideoSource.supportedCameras().first(where: {
+            $0.position == .front
+        })
+        if let frontCamera = frontCamera {
+            try await CameraVideoSource.shared().startCapturing(with: frontCamera, options: nil)
         }
     }
 
