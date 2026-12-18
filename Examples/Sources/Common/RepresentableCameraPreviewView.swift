@@ -31,5 +31,4 @@ struct RepresentableCameraPreviewView: UIViewRepresentable {
     static func dismantleUIView(_ uiView: CameraPreviewView, coordinator: Cordinator) {
         CameraVideoSource.shared().detach(uiView)
     }
-
 }

@@ -35,5 +35,4 @@ struct RepresentableVideoView: UIViewRepresentable {
     static func dismantleUIView(_ uiView: VideoView, coordinator: Cordinator) {
         coordinator.view.stream.detach(uiView)
     }
-
 }

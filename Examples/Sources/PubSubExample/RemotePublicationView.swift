@@ -36,10 +36,3 @@ struct RemotePublicationView: View {
         }
     }
 }
-
-//struct RemotePublicationView_Previews: PreviewProvider {
-//    static var previews: some View {
-//        var skyway: SkyWayViewModel = .init()
-//        RemotePublicationView(skyway: skyway, publication:  publicationId)
-//    }
-//}
