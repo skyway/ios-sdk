@@ -32,7 +32,6 @@ struct ProcessorContentView: View {
                 .padding()
             }
         }
-        .navigationTitle("Processor Example")
         .onAppear {
             Task {
                 do {
