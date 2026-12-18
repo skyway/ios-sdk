@@ -110,12 +110,7 @@ class ProcessorViewModel: ObservableObject {
         isBusy = true
         defer { isBusy = false }
 
-        // Audio
-        let audioSource: MicrophoneAudioSource = .init()
-        let audioStream = audioSource.createStream()
-        let _ = try await localMember.publish(audioStream, options: nil)
-
-        // Video: setup() で startCapturing 済みのため createStream() のみ
+        // setup() で startCapturing 済みのため createStream() のみ
         let videoStream = CameraVideoSource.shared().createStream()
         localVideoStream = videoStream
         let videoOpt: RoomPublicationOptions = .init()

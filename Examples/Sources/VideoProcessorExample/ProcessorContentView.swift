@@ -100,7 +100,7 @@ struct ProcessorContentView: View {
                         if vm.isBusy && !vm.isPublished {
                             ProgressView().frame(maxWidth: .infinity)
                         } else {
-                            Text(vm.isPublished ? "配信中" : "映像・音声を配信")
+                            Text(vm.isPublished ? "配信中" : "映像を配信")
                                 .frame(maxWidth: .infinity)
                         }
                     }
