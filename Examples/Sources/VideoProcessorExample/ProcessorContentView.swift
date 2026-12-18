@@ -116,7 +116,7 @@ struct ProcessorContentView: View {
         Task {
             do {
                 if vm.isJoined {
-                    try await vm.leaveRoom()
+                    await vm.leaveRoom()
                 } else {
                     guard !roomNameText.isEmpty else {
                         alertMessage = "Room 名を入力してください。"

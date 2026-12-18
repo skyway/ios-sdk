@@ -10,7 +10,7 @@ import SkyWayRoom
 import SwiftUI
 
 struct ContentView: View {
-    @ObservedObject var skyway: SkyWayViewModel = .init()
+    @StateObject var skyway: SkyWayViewModel = .init()
     @State var showingAlert: Bool = false
     @State var alertMessage: String = ""
     @State var roomNameText: String = ""
@@ -50,7 +50,7 @@ struct ContentView: View {
                     if skyway.isJoined {
                         Task {
                             joinButtonTitle = "Leaving..."
-                            try? await skyway.leave()
+                            await skyway.leave()
                             joinButtonTitle = "Join"
                         }
                     } else {
@@ -63,6 +63,7 @@ struct ContentView: View {
                             joinButtonTitle = "Joining..."
                             guard let _ = try? await skyway.joinRoom(roomName: roomNameText)
                             else {
+                                joinButtonTitle = "Join"
                                 return
                             }
                             joinButtonTitle = "Leave"
@@ -74,10 +75,7 @@ struct ContentView: View {
                                 return
                             }
                             for pub in skyway.remotePublications {
-                                guard let _ = try? await skyway.subscribe(publication: pub)
-                                else {
-                                    return
-                                }
+                                _ = try? await skyway.subscribe(publication: pub)
                             }
                         }
                     }

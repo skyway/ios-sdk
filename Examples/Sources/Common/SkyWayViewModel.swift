@@ -52,11 +52,11 @@ class SkyWayViewModel: NSObject, ObservableObject, RoomDelegate, RemoteDataStrea
         return localMember.id
     }
 
-    func leave() async throws {
+    func leave() async {
         // イベントの購読を停止
         room?.delegate = nil
         dataStream = nil
-        try await localMember?.leave()
+        try? await localMember?.leave()
         DispatchQueue.main.sync {
             remotePublications = []
             localSubscriptions = []

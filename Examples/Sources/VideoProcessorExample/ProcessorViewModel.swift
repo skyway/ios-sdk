@@ -128,8 +128,8 @@ class ProcessorViewModel: ObservableObject {
         isPublished = true
     }
 
-    func leaveRoom() async throws {
-        try await localMember?.leave()
+    func leaveRoom() async {
+        try? await localMember?.leave()
         try? await room?.dispose()
         room = nil
         localMember = nil

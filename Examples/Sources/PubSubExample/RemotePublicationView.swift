@@ -12,26 +12,31 @@ struct RemotePublicationView: View {
     var skyway: SkyWayViewModel
     var publication: RoomPublication
     @State var subscription: RoomSubscription?
-    @State var isSubscribed: Bool = false
+    var isSubscribed: Bool {
+        return subscription != nil
+    }
     var body: some View {
         HStack {
             Image(systemName: isSubscribed ? "checkmark.circle.fill" : "circle")
                 .foregroundColor(isSubscribed ? .green : .gray)
-            Text("\(publication.contentType.toString())\npublished by \(publication.publisher!.id)")
+            let publisherId = publication.publisher?.id ?? "unknown"
+            Text("\(publication.contentType.toString())\npublished by \(publisherId)")
                 .font(.caption2)
             Spacer()
         }
         .contentShape(Rectangle())
         .onTapGesture {
             Task {
-                if isSubscribed {
+                do {
                     if let sub = subscription {
-                        try? await skyway.unsubscribe(subscriptionId: sub.id)
+                        try await skyway.unsubscribe(subscriptionId: sub.id)
+                        subscription = nil
+                    } else {
+                        subscription = try await skyway.subscribe(publication: publication)
                     }
-                } else {
-                    self.subscription = try? await skyway.subscribe(publication: publication)
+                } catch {
+                    print("[App] Failed to change subscription: \(error)")
                 }
-                isSubscribed = !isSubscribed
             }
         }
     }
