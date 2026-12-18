@@ -5,9 +5,9 @@
 //  Copyright © 2026 NTT DOCOMO BUSINESS, Inc. All rights reserved.
 //
 
-import SwiftUI
-import SkyWayRoom
 import PhotosUI
+import SkyWayRoom
+import SwiftUI
 import Vision
 
 struct ProcessorContentView: View {
@@ -32,7 +32,6 @@ struct ProcessorContentView: View {
                 .padding()
             }
         }
-        .navigationTitle("Processor Example")
         .onAppear {
             Task {
                 do {
@@ -49,7 +48,8 @@ struct ProcessorContentView: View {
         .onChange(of: selectedPhotoItem) { item in
             Task {
                 guard let data = try? await item?.loadTransferable(type: Data.self),
-                      let image = UIImage(data: data) else { return }
+                    let image = UIImage(data: data)
+                else { return }
                 vm.vbBackgroundImage = image
             }
         }
@@ -100,7 +100,7 @@ struct ProcessorContentView: View {
                         if vm.isBusy && !vm.isPublished {
                             ProgressView().frame(maxWidth: .infinity)
                         } else {
-                            Text(vm.isPublished ? "配信中" : "映像・音声を配信")
+                            Text(vm.isPublished ? "配信中" : "映像を配信")
                                 .frame(maxWidth: .infinity)
                         }
                     }
@@ -116,7 +116,7 @@ struct ProcessorContentView: View {
         Task {
             do {
                 if vm.isJoined {
-                    try await vm.leaveRoom()
+                    await vm.leaveRoom()
                 } else {
                     guard !roomNameText.isEmpty else {
                         alertMessage = "Room 名を入力してください。"
@@ -229,7 +229,9 @@ struct ProcessorContentView: View {
     // MARK: - Shared sub-views
 
     @ViewBuilder
-    private func stepperRow(label: String, value: Binding<UInt8>, range: ClosedRange<UInt8>) -> some View {
+    private func stepperRow(label: String, value: Binding<UInt8>, range: ClosedRange<UInt8>)
+        -> some View
+    {
         HStack {
             Text("\(label): \(value.wrappedValue)")
                 .font(.caption)

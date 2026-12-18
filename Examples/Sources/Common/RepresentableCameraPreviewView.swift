@@ -5,31 +5,20 @@
 //  Copyright © 2025 NTT DOCOMO BUSINESS, Inc. All rights reserved.
 //
 
-import SwiftUI
 import SkyWayRoom
+import SwiftUI
 
 struct RepresentableCameraPreviewView: UIViewRepresentable {
     typealias Context = UIViewRepresentableContext<Self>
-    class Cordinator: NSObject {
-        let view: RepresentableCameraPreviewView
-        init(view: RepresentableCameraPreviewView) {
-            self.view = view
-        }
-    }
     func makeUIView(context: Context) -> CameraPreviewView {
         return CameraPreviewView()
     }
-    
+
     func updateUIView(_ uiView: CameraPreviewView, context: Context) {
         CameraVideoSource.shared().attach(uiView)
     }
-    
-    func makeCoordinator() -> Cordinator {
-        return Cordinator(view: self)
-    }
-    
-    static func dismantleUIView(_ uiView: CameraPreviewView, coordinator: Cordinator) {
+
+    static func dismantleUIView(_ uiView: CameraPreviewView, coordinator: ()) {
         CameraVideoSource.shared().detach(uiView)
     }
-    
 }
