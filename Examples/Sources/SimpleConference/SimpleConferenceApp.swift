@@ -1,6 +1,6 @@
 //
-//  AutoSubscribingRoomApp.swift
-//  AutoSubscribingRoom
+//  SimpleConferenceApp.swift
+//  SimpleConference
 //
 //  Created by Naoto Takahashi on 2023/01/17.
 //  Copyright © 2025 NTT DOCOMO BUSINESS, Inc. All rights reserved.
@@ -9,7 +9,7 @@
 import SwiftUI
 
 @main
-struct AutoSubscribingRoomApp: App {
+struct SimpleConferenceApp: App {
     @State var isSimulator: Bool = false
     var body: some Scene {
         WindowGroup {

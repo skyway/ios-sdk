@@ -44,16 +44,16 @@ targetTemplates:
         DEVELOPMENT_ASSET_PATHS: '"Sources/${target_name}/Preview Content"'
 
 targets:
-  AutoSubscribingRoom:
+  SimpleConference:
     templates:
       - ExampleApp
     sources:
       - name: Common
         group: Sources
         path: Sources/Common
-      - name: AutoSubscribingRoom
+      - name: SimpleConference
         group: Sources
-        path: Sources/AutoSubscribingRoom
+        path: Sources/SimpleConference
 
   PubSubExample:
     templates:

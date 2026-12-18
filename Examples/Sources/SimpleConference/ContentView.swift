@@ -1,6 +1,6 @@
 //
 //  ContentView.swift
-//  AutoSubscribingRoom
+//  SimpleConference
 //
 //  Created by Naoto Takahashi on 2023/01/17.
 //  Copyright © 2025 NTT DOCOMO BUSINESS, Inc. All rights reserved.
@@ -121,7 +121,7 @@ struct ContentView: View {
                     Text("Subscribing video")
                 }
             }
-            .navigationTitle("SkyWay Example: Auto Subscribing Room")
+            .navigationTitle("SkyWay Example: Simple Conference")
             .navigationBarTitleDisplayMode(.inline)
         }.onAppear {
             Task {
