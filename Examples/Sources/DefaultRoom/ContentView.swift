@@ -5,8 +5,8 @@
 //  Copyright © 2025 NTT DOCOMO BUSINESS, Inc. All rights reserved.
 //
 
-import SwiftUI
 import SkyWayRoom
+import SwiftUI
 
 struct ContentView: View {
     @ObservedObject var skyway: SkyWayViewModel = .init()
@@ -16,13 +16,13 @@ struct ContentView: View {
     @State var messageToSend: String = ""
     @State var memberId: String = ""
     @State var joinButtonTitle: String = "Join"
-    
+
     var body: some View {
         NavigationView {
             List {
                 Section {
                     TextField("Enter Room name", text: $roomNameText)
-                    HStack{
+                    HStack {
                         Spacer()
                         Text(joinButtonTitle)
                         Spacer()
@@ -35,7 +35,7 @@ struct ContentView: View {
                                 try? await skyway.leave()
                                 joinButtonTitle = "Join"
                             }
-                        }else {
+                        } else {
                             if roomNameText.isEmpty {
                                 alertMessage = "Room名を入力してください。"
                                 showingAlert = true
@@ -43,10 +43,12 @@ struct ContentView: View {
                             }
                             Task {
                                 joinButtonTitle = "Joining..."
-                                if let _memberId = try? await skyway.joinRoom(roomName: roomNameText) {
+                                if let _memberId = try? await skyway.joinRoom(
+                                    roomName: roomNameText)
+                                {
                                     memberId = _memberId
                                 }
-                                
+
                                 joinButtonTitle = "Leave"
                                 try await skyway.publishStreams(includeDataStream: false)
                             }
@@ -68,7 +70,7 @@ struct ContentView: View {
                 }
                 Section {
                     TextField("", text: $messageToSend)
-                    HStack{
+                    HStack {
                         Spacer()
                         Text("Send")
                         Spacer()
@@ -93,7 +95,8 @@ struct ContentView: View {
                     Text("Subscribe")
                 }
                 Section {
-                    ForEach(skyway.localSubscriptions.filter({ $0.stream is RemoteVideoStream })) { sub in
+                    ForEach(skyway.localSubscriptions.filter({ $0.stream is RemoteVideoStream })) {
+                        sub in
                         let videoStream = sub.stream as! RemoteVideoStream
                         RepresentableVideoView(stream: videoStream)
                             .aspectRatio(4 / 3, contentMode: .fit)
@@ -110,7 +113,7 @@ struct ContentView: View {
             Task {
                 do {
                     try await skyway.setup()
-                }catch {
+                } catch {
                     alertMessage = "Setupに失敗しました。\nAuthTokenが正しく生成されているか確認してください。"
                     showingAlert = true
                 }

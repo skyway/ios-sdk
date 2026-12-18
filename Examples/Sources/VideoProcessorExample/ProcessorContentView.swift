@@ -5,9 +5,9 @@
 //  Copyright © 2026 NTT DOCOMO BUSINESS, Inc. All rights reserved.
 //
 
-import SwiftUI
-import SkyWayRoom
 import PhotosUI
+import SkyWayRoom
+import SwiftUI
 import Vision
 
 struct ProcessorContentView: View {
@@ -49,7 +49,8 @@ struct ProcessorContentView: View {
         .onChange(of: selectedPhotoItem) { item in
             Task {
                 guard let data = try? await item?.loadTransferable(type: Data.self),
-                      let image = UIImage(data: data) else { return }
+                    let image = UIImage(data: data)
+                else { return }
                 vm.vbBackgroundImage = image
             }
         }
@@ -229,7 +230,9 @@ struct ProcessorContentView: View {
     // MARK: - Shared sub-views
 
     @ViewBuilder
-    private func stepperRow(label: String, value: Binding<UInt8>, range: ClosedRange<UInt8>) -> some View {
+    private func stepperRow(label: String, value: Binding<UInt8>, range: ClosedRange<UInt8>)
+        -> some View
+    {
         HStack {
             Text("\(label): \(value.wrappedValue)")
                 .font(.caption)

@@ -6,8 +6,8 @@
 //  Copyright © 2025 NTT DOCOMO BUSINESS, Inc. All rights reserved.
 //
 
-import SwiftUI
 import SkyWayRoom
+import SwiftUI
 
 struct ContentView: View {
     @ObservedObject var skyway: SkyWayViewModel = .init()
@@ -34,14 +34,14 @@ struct ContentView: View {
                             .foregroundColor(!isP2P ? .green : .gray)
                         Text("SFU")
                     }.onTapGesture {
-                        if isP2P && !skyway.isJoined{
+                        if isP2P && !skyway.isJoined {
                             isP2P = !isP2P
                         }
                     }
                 }
                 Section {
                     TextField("Enter Room name", text: $roomNameText)
-                    HStack{
+                    HStack {
                         Spacer()
                         Text(joinButtonTitle)
                         Spacer()
@@ -54,7 +54,7 @@ struct ContentView: View {
                                 try? await skyway.leave()
                                 joinButtonTitle = "Join"
                             }
-                        }else {
+                        } else {
                             if roomNameText.isEmpty {
                                 alertMessage = "Room名を入力してください。"
                                 showingAlert = true
@@ -62,13 +62,16 @@ struct ContentView: View {
                             }
                             Task {
                                 joinButtonTitle = "Joining..."
-                                guard let _ = try? await skyway.joinRoom(roomName: roomNameText) else {
+                                guard let _ = try? await skyway.joinRoom(roomName: roomNameText)
+                                else {
                                     return
                                 }
                                 joinButtonTitle = "Leave"
-                                try await skyway.publishStreams(type: isP2P ? .P2P : .SFU, includeDataStream: false)
+                                try await skyway.publishStreams(
+                                    type: isP2P ? .P2P : .SFU, includeDataStream: false)
                                 for pub in skyway.remotePublications {
-                                    guard let _ = try? await skyway.subscribe(publication: pub) else {
+                                    guard let _ = try? await skyway.subscribe(publication: pub)
+                                    else {
                                         return
                                     }
                                 }
@@ -86,7 +89,8 @@ struct ContentView: View {
                     Text("Your video")
                 }
                 Section {
-                    ForEach(skyway.localSubscriptions.filter({ $0.stream is RemoteVideoStream })) { sub in
+                    ForEach(skyway.localSubscriptions.filter({ $0.stream is RemoteVideoStream })) {
+                        sub in
                         VStack {
                             let videoStream = sub.stream as! RemoteVideoStream
                             RepresentableVideoView(stream: videoStream)
@@ -96,17 +100,19 @@ struct ContentView: View {
                             // SFUでPublishされた映像は、受信するエンコード設定を切り替えられます
                             if sub.publication?.type == .SFU {
                                 Button {
-                                    skyway.changePreferredEncoding(subscriptionId: sub.id, encodingId: skyway.highEncodeId)
+                                    skyway.changePreferredEncoding(
+                                        subscriptionId: sub.id, encodingId: skyway.highEncodeId)
                                 } label: {
                                     Text("High")
-                                        .frame(width:200)
+                                        .frame(width: 200)
                                 }.buttonStyle(.bordered)
 
                                 Button {
-                                    skyway.changePreferredEncoding(subscriptionId: sub.id, encodingId: skyway.lowEncodeId)
+                                    skyway.changePreferredEncoding(
+                                        subscriptionId: sub.id, encodingId: skyway.lowEncodeId)
                                 } label: {
                                     Text("Low")
-                                        .frame(width:200)
+                                        .frame(width: 200)
                                 }.buttonStyle(.bordered)
                             }
                         }
@@ -122,7 +128,7 @@ struct ContentView: View {
                 do {
                     skyway.isAutoSubscribing = true
                     try await skyway.setup()
-                }catch {
+                } catch {
                     alertMessage = "Setupに失敗しました。\nAuthTokenが正しく生成されているか確認してください。"
                     showingAlert = true
                 }

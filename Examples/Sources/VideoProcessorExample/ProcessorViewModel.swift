@@ -5,10 +5,10 @@
 //  Copyright © 2026 NTT DOCOMO BUSINESS, Inc. All rights reserved.
 //
 
-import SwiftUI
 import SkyWayRoom
-import Vision
+import SwiftUI
 import UIKit
+import Vision
 
 @MainActor
 class ProcessorViewModel: NSObject, ObservableObject, RoomDelegate {
@@ -80,7 +80,9 @@ class ProcessorViewModel: NSObject, ObservableObject, RoomDelegate {
         opt.logLevel = .trace
         try await Context.setupForDev(withAppId: appId, secretKey: secretKey, options: opt)
 
-        let frontCamera = CameraVideoSource.supportedCameras().first(where: { $0.position == .front })
+        let frontCamera = CameraVideoSource.supportedCameras().first(where: {
+            $0.position == .front
+        })
         let camera = frontCamera ?? CameraVideoSource.supportedCameras().first
         if let camera {
             try await CameraVideoSource.shared().startCapturing(with: camera, options: nil)
@@ -188,7 +190,8 @@ class ProcessorViewModel: NSObject, ObservableObject, RoomDelegate {
 
     nonisolated func roomPublicationListDidChange(_ room: Room) {}
     nonisolated func room(_ room: Room, didPublishStreamOf publication: RoomPublication) {}
-    nonisolated func room(_ room: Room, didUnsubscribePublicationOf subscription: RoomSubscription) {}
+    nonisolated func room(_ room: Room, didUnsubscribePublicationOf subscription: RoomSubscription)
+    {}
 
     // MARK: - Image normalization
 

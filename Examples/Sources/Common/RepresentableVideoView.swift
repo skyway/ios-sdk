@@ -5,8 +5,8 @@
 //  Copyright © 2025 NTT DOCOMO BUSINESS, Inc. All rights reserved.
 //
 
-import SwiftUI
 import SkyWayRoom
+import SwiftUI
 
 struct RepresentableVideoView: UIViewRepresentable {
     typealias UIViewType = VideoView
@@ -23,17 +23,17 @@ struct RepresentableVideoView: UIViewRepresentable {
         view.videoContentMode = .scaleAspectFit
         return view
     }
-    
+
     func updateUIView(_ uiView: VideoView, context: Context) {
         stream.attach(uiView)
     }
-    
+
     func makeCoordinator() -> Cordinator {
         return Cordinator(view: self)
     }
-    
+
     static func dismantleUIView(_ uiView: VideoView, coordinator: Cordinator) {
         coordinator.view.stream.detach(uiView)
     }
-    
+
 }

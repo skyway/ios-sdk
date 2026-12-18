@@ -14,13 +14,13 @@ struct AutoSubscribingRoomApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
-#if targetEnvironment(simulator)
-                .onAppear {
-                    isSimulator = true
-                }.alert(isPresented: $isSimulator){
-                    Alert(title: Text("本サンプルはiPhone Simulatorをサポートしていません。実機から起動してください。"))
-                }
-#endif
+                #if targetEnvironment(simulator)
+                    .onAppear {
+                        isSimulator = true
+                    }.alert(isPresented: $isSimulator) {
+                        Alert(title: Text("本サンプルはiPhone Simulatorをサポートしていません。実機から起動してください。"))
+                    }
+                #endif
         }
     }
 }

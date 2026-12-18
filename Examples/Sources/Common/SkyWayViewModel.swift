@@ -18,15 +18,13 @@ class SkyWayViewModel: NSObject, ObservableObject, RoomDelegate, RemoteDataStrea
     @Published var remotePublications: [RoomPublication] = []
     @Published var localSubscriptions: [RoomSubscription] = []
     @Published var receivedMessage: String = ""
-    
+
     lazy var currentEncoding: String = highEncodeId
-    
+
     var isJoined: Bool {
-        get {
-           return localMember != nil
-        }
+        return localMember != nil
     }
-    
+
     func setup() async throws {
         let appId = SkyWayCredentials.appId
         let secretKey = SkyWayCredentials.secretKey
@@ -38,7 +36,7 @@ class SkyWayViewModel: NSObject, ObservableObject, RoomDelegate, RemoteDataStrea
             try await CameraVideoSource.shared().startCapturing(with: backCamera, options: nil)
         }
     }
-    
+
     func joinRoom(roomName: String) async throws -> String {
         let opt: Room.InitOptions = .init()
         opt.name = roomName
@@ -53,7 +51,7 @@ class SkyWayViewModel: NSObject, ObservableObject, RoomDelegate, RemoteDataStrea
         self.localMember = localMember
         return localMember.id
     }
-    
+
     func leave() async throws {
         // イベントの購読を停止
         room?.delegate = nil
@@ -69,7 +67,7 @@ class SkyWayViewModel: NSObject, ObservableObject, RoomDelegate, RemoteDataStrea
         localMember = nil
         room = nil
     }
-    
+
     func publishStreams(type: PublicationType = .P2P, includeDataStream: Bool = true) async throws {
         // AudioStream
         let audioStream = MicrophoneAudioSource().createStream()
@@ -87,11 +85,11 @@ class SkyWayViewModel: NSObject, ObservableObject, RoomDelegate, RemoteDataStrea
             let highEnc: Encoding = .init()
             highEnc.id = highEncodeId
             highEnc.scaleResolutionDownBy = 1.0
-            videoPublicationOptions.encodings = [ lowEnc, highEnc ]
-        }else {
+            videoPublicationOptions.encodings = [lowEnc, highEnc]
+        } else {
             let enc: Encoding = .init()
             enc.scaleResolutionDownBy = 1.0
-            videoPublicationOptions.encodings = [ enc ]
+            videoPublicationOptions.encodings = [enc]
         }
         let _ = try await localMember?.publish(videoStream, options: videoPublicationOptions)
         if type == .P2P && includeDataStream {
@@ -100,9 +98,9 @@ class SkyWayViewModel: NSObject, ObservableObject, RoomDelegate, RemoteDataStrea
             let _ = try await localMember?.publish(dataStream!, options: nil)
         }
     }
-    
+
     func subscribe(publication: RoomPublication) async throws -> RoomSubscription? {
-        guard  publication.publisher != localMember else{
+        guard publication.publisher != localMember else {
             return nil
         }
         guard let localMember = localMember else {
@@ -118,21 +116,21 @@ class SkyWayViewModel: NSObject, ObservableObject, RoomDelegate, RemoteDataStrea
         }
         return sub
     }
-    
+
     func unsubscribe(subscriptionId: String) async throws {
         try await localMember?.unsubscribe(subscriptionId: subscriptionId)
         DispatchQueue.main.sync {
             localSubscriptions.removeAll(where: { $0.id == subscriptionId })
         }
     }
-    
+
     func sendMessage(_ message: String) {
         guard let dataStream = dataStream else {
             return
         }
         dataStream.write(message)
     }
-    
+
     func changePreferredEncoding(subscriptionId: String, encodingId: String) {
         guard let sub = room?.subscriptions.first(where: { $0.id == subscriptionId }) else {
             print("[App] Subscription is missing")
@@ -140,23 +138,24 @@ class SkyWayViewModel: NSObject, ObservableObject, RoomDelegate, RemoteDataStrea
         }
         sub.changePreferredEncoding(encodingId: encodingId)
     }
-    
+
     func toggleVideoEncoding() {
-        guard let videoPub = localMember?.publications.first(where: { $0.contentType == .video }) else {
+        guard let videoPub = localMember?.publications.first(where: { $0.contentType == .video })
+        else {
             return
         }
         let newEncoding: Encoding = .init()
         if currentEncoding == highEncodeId {
             newEncoding.scaleResolutionDownBy = 8.0
             currentEncoding = lowEncodeId
-        }else {
+        } else {
             newEncoding.scaleResolutionDownBy = 1.0
             currentEncoding = highEncodeId
         }
-        videoPub.update([ newEncoding ])
+        videoPub.update([newEncoding])
         print("[App] Encodings updated")
     }
-    
+
     // MARK: - RoomDelegate
     func room(_ room: Room, didPublishStreamOf publication: RoomPublication) {
         guard let localMember = localMember else {
@@ -166,7 +165,10 @@ class SkyWayViewModel: NSObject, ObservableObject, RoomDelegate, RemoteDataStrea
             if isAutoSubscribing {
                 Task {
                     // `subscribe(publicationId:options:)`の返り値のsubscriptionではstreamが取得できるため、これをviewに伝える。
-                    guard let sub = try? await localMember.subscribe(publicationId: publication.id, options: nil) else {
+                    guard
+                        let sub = try? await localMember.subscribe(
+                            publicationId: publication.id, options: nil)
+                    else {
                         return
                     }
                     DispatchQueue.main.sync {
@@ -176,19 +178,19 @@ class SkyWayViewModel: NSObject, ObservableObject, RoomDelegate, RemoteDataStrea
             }
         }
     }
-    
+
     func room(_ room: Room, didUnsubscribePublicationOf subscription: RoomSubscription) {
         DispatchQueue.main.sync {
             localSubscriptions.removeAll(where: { $0 == subscription })
         }
     }
-    
+
     func roomPublicationListDidChange(_ room: Room) {
         DispatchQueue.main.sync {
             remotePublications = room.publications.filter({ $0.publisher != localMember })
         }
     }
-    
+
     // MARK: - RemoteDataStreamDelegate
     func dataStream(_ dataStream: RemoteDataStream, didReceive string: String) {
         DispatchQueue.main.sync {
