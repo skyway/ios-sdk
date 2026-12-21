@@ -5,13 +5,13 @@
 //  Copyright © 2026 NTT DOCOMO BUSINESS, Inc. All rights reserved.
 //
 
-import SwiftUI
 import SkyWayRoom
-import Vision
+import SwiftUI
 import UIKit
+import Vision
 
 @MainActor
-class ProcessorViewModel: NSObject, ObservableObject, RoomDelegate {
+class ProcessorViewModel: ObservableObject {
 
     // MARK: - Published state
 
@@ -48,7 +48,6 @@ class ProcessorViewModel: NSObject, ObservableObject, RoomDelegate {
     /// 現在セットされている背景画像（nil = 未設定）
     @Published var vbBackgroundImage: UIImage? = nil {
         didSet {
-            guard #available(iOS 15.0, *) else { return }
             // カメラの pixelBuffer は常に landscape で渡されるため、
             // 背景画像も landscape に正規化してから渡す。
             // （RTCVideoFrame の display rotation により portrait 表示時に正しく見える）
@@ -59,9 +58,7 @@ class ProcessorViewModel: NSObject, ObservableObject, RoomDelegate {
 
     // MARK: - Private
 
-    @available(iOS 15.0, *)
     private lazy var blurProcessor = BlurProcessor()
-    @available(iOS 15.0, *)
     private lazy var virtualBackgroundProcessor = VirtualBackgroundProcessor()
 
     @Published var localVideoStream: LocalVideoStream? = nil
@@ -80,7 +77,9 @@ class ProcessorViewModel: NSObject, ObservableObject, RoomDelegate {
         opt.logLevel = .trace
         try await Context.setupForDev(withAppId: appId, secretKey: secretKey, options: opt)
 
-        let frontCamera = CameraVideoSource.supportedCameras().first(where: { $0.position == .front })
+        let frontCamera = CameraVideoSource.supportedCameras().first(where: {
+            $0.position == .front
+        })
         let camera = frontCamera ?? CameraVideoSource.supportedCameras().first
         if let camera {
             try await CameraVideoSource.shared().startCapturing(with: camera, options: nil)
@@ -97,7 +96,6 @@ class ProcessorViewModel: NSObject, ObservableObject, RoomDelegate {
         let opt: Room.InitOptions = .init()
         opt.name = roomName
         let room = try await Room.findOrCreate(with: opt)
-        room.delegate = self
 
         let memberOpt: Room.MemberInitOptions = .init()
         let localMember = try await room.join(with: memberOpt)
@@ -112,12 +110,7 @@ class ProcessorViewModel: NSObject, ObservableObject, RoomDelegate {
         isBusy = true
         defer { isBusy = false }
 
-        // Audio
-        let audioSource: MicrophoneAudioSource = .init()
-        let audioStream = audioSource.createStream()
-        let _ = try await localMember.publish(audioStream, options: nil)
-
-        // Video: setup() で startCapturing 済みのため createStream() のみ
+        // setup() で startCapturing 済みのため createStream() のみ
         let videoStream = CameraVideoSource.shared().createStream()
         localVideoStream = videoStream
         let videoOpt: RoomPublicationOptions = .init()
@@ -130,9 +123,8 @@ class ProcessorViewModel: NSObject, ObservableObject, RoomDelegate {
         isPublished = true
     }
 
-    func leaveRoom() async throws {
-        room?.delegate = nil
-        try await localMember?.leave()
+    func leaveRoom() async {
+        try? await localMember?.leave()
         try? await room?.dispose()
         room = nil
         localMember = nil
@@ -141,10 +133,8 @@ class ProcessorViewModel: NSObject, ObservableObject, RoomDelegate {
         isPublished = false
 
         // プロセッサをリセット
-        if #available(iOS 15.0, *) {
-            blurProcessor.isActive = false
-            virtualBackgroundProcessor.isActive = false
-        }
+        blurProcessor.isActive = false
+        virtualBackgroundProcessor.isActive = false
         blurEnabled = false
         vbEnabled = false
     }
@@ -152,7 +142,6 @@ class ProcessorViewModel: NSObject, ObservableObject, RoomDelegate {
     // MARK: - Processor sync
 
     private func syncBlurProcessor() {
-        guard #available(iOS 15.0, *) else { return }
         let videoSource = CameraVideoSource.shared()
         if blurEnabled {
             // VirtualBackground と排他: 両方同時には使わない
@@ -169,7 +158,6 @@ class ProcessorViewModel: NSObject, ObservableObject, RoomDelegate {
     }
 
     private func syncVirtualBackgroundProcessor() {
-        guard #available(iOS 15.0, *) else { return }
         let videoSource = CameraVideoSource.shared()
         if vbEnabled {
             // BlurProcessor と排他
@@ -183,12 +171,6 @@ class ProcessorViewModel: NSObject, ObservableObject, RoomDelegate {
             videoSource.remove(virtualBackgroundProcessor)
         }
     }
-
-    // MARK: - RoomDelegate
-
-    nonisolated func roomPublicationListDidChange(_ room: Room) {}
-    nonisolated func room(_ room: Room, didPublishStreamOf publication: RoomPublication) {}
-    nonisolated func room(_ room: Room, didUnsubscribePublicationOf subscription: RoomSubscription) {}
 
     // MARK: - Image normalization
 
@@ -209,7 +191,7 @@ class ProcessorViewModel: NSObject, ObservableObject, RoomDelegate {
         UIGraphicsEndImageContext()
         guard let upright else { return nil }
 
-        // Step 2: portrait（縦長）ならカメラの landscape pixelBuffer に合わせて 90° CW 回転
+        // Step 2: portrait（縦長）ならカメラの landscape pixelBuffer に合わせて 90° CCW 回転
         guard upright.size.height > upright.size.width else {
             return upright  // 既に landscape または正方形
         }
